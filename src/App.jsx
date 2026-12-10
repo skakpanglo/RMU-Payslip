@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import rmuLogo from "./assets/rmu-logo.jpeg";
 
 const payslips = [
   {
@@ -109,16 +110,7 @@ function Icon({ name, size = 20 }) {
 function Brand() {
   return (
     <div className="brand">
-      <div className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none">
-          <path d="M20 3.5 35 9v10.3c0 8.3-6 14.2-15 17.2-9-3-15-8.9-15-17.2V9l15-5.5Z" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M10 22h20l-3.1 5H13.1L10 22Zm10-12v12m0-12 6 7h-6m0-2-5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-      <div className="brand-copy">
-        <span className="brand-name">RMU</span>
-        <span className="brand-subtitle">REGIONAL MARITIME UNIVERSITY</span>
-      </div>
+      <img className="brand-logo" src={rmuLogo} alt="Regional Maritime University logo" />
     </div>
   );
 }
@@ -209,7 +201,7 @@ function SlipTable({ title, rows, totalLabel, total }) {
   );
 }
 
-function LoginScreen({ onPreview }) {
+function LoginScreen({ onPreview, onForgotPassword }) {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -258,7 +250,7 @@ function LoginScreen({ onPreview }) {
           </label>
           <div className="login-options">
             <label className="remember-option"><input type="checkbox" /> <span>Remember me</span></label>
-            <button type="button" className="text-button" onClick={() => setMessage("For a password reset, please contact RMU Human Resources.")}>
+            <button type="button" className="text-button" onClick={onForgotPassword}>
               Forgot password?
             </button>
           </div>
@@ -276,12 +268,75 @@ function LoginScreen({ onPreview }) {
   );
 }
 
+function ResetPasswordScreen({ onBackToSignIn }) {
+  const [employeeNumber, setEmployeeNumber] = useState("");
+  const [message, setMessage] = useState("");
+  const steps = ["Account", "Security", "Verify", "OTP", "Password"];
+
+  return (
+    <main className="login-page">
+      <section className="reset-panel" aria-labelledby="reset-title">
+        <header className="reset-brand">
+          <Brand />
+          <p className="eyebrow">EMPLOYEE SELF-SERVICE</p>
+          <h1 id="reset-title">Reset your password</h1>
+          <p>Follow the secure steps to recover your account.</p>
+        </header>
+        <div className="reset-step-header">
+          <div className="reset-step-number">1</div>
+          <div>
+            <p>STEP 1 OF 5</p>
+            <h2>Enter employee number</h2>
+          </div>
+          <div className="reset-progress" aria-label="Password reset progress">
+            {steps.map((step, index) => (
+              <div className={`reset-step ${index === 0 ? "reset-step-active" : ""}`} key={step}>
+                <span className="reset-step-dot" />
+                <span>{step}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="reset-body">
+          <div className="reset-person-icon"><Icon name="profile" size={25} /></div>
+          <h2>Enter employee number</h2>
+          <p>Please enter your employee number to begin.</p>
+          <form className="reset-form" onSubmit={(event) => {
+            event.preventDefault();
+            setMessage("Password reset is not connected in this prototype. Your employee number has not been sent.");
+          }}>
+            <label className="reset-field">
+              <span>Employee number</span>
+              <input
+                type="text"
+                name="employeeNumber"
+                autoComplete="off"
+                placeholder="Enter your employee number"
+                value={employeeNumber}
+                onChange={(event) => setEmployeeNumber(event.target.value)}
+                required
+              />
+            </label>
+            <button className="reset-continue" type="submit" disabled={!employeeNumber.trim()}>
+              Continue <Icon name="chevron" size={17} />
+            </button>
+            {message && <p className="login-message" role="status">{message}</p>}
+            <button className="reset-back" type="button" onClick={onBackToSignIn}>Back to sign in</button>
+          </form>
+        </div>
+      </section>
+      <footer className="login-footer">Regional Maritime University <span>·</span> Secure payslip portal</footer>
+    </main>
+  );
+}
+
 function App() {
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("all");
   const [selectedSlip, setSelectedSlip] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showPortalPreview, setShowPortalPreview] = useState(false);
+  const [showPasswordReset, setShowPasswordReset] = useState(false);
 
   const years = [...new Set(payslips.map((slip) => slip.year))].sort((a, b) => b - a);
   const filteredPayslips = useMemo(() => payslips.filter((slip) => {
@@ -299,7 +354,16 @@ function App() {
   ];
 
   if (!showPortalPreview) {
-    return <LoginScreen onPreview={() => setShowPortalPreview(true)} />;
+    if (showPasswordReset) {
+      return <ResetPasswordScreen onBackToSignIn={() => setShowPasswordReset(false)} />;
+    }
+
+    return (
+      <LoginScreen
+        onPreview={() => setShowPortalPreview(true)}
+        onForgotPassword={() => setShowPasswordReset(true)}
+      />
+    );
   }
 
   return (
