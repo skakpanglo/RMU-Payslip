@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import rmuLogo from "./assets/rmu-logo.jpeg";
 
 const payslips = [
   {
@@ -109,16 +110,7 @@ function Icon({ name, size = 20 }) {
 function Brand() {
   return (
     <div className="brand">
-      <div className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none">
-          <path d="M20 3.5 35 9v10.3c0 8.3-6 14.2-15 17.2-9-3-15-8.9-15-17.2V9l15-5.5Z" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M10 22h20l-3.1 5H13.1L10 22Zm10-12v12m0-12 6 7h-6m0-2-5 5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-      <div className="brand-copy">
-        <span className="brand-name">RMU</span>
-        <span className="brand-subtitle">REGIONAL MARITIME UNIVERSITY</span>
-      </div>
+      <img className="brand-logo" src={rmuLogo} alt="Regional Maritime University logo" />
     </div>
   );
 }
@@ -258,9 +250,9 @@ function LoginScreen({ onPreview }) {
           </label>
           <div className="login-options">
             <label className="remember-option"><input type="checkbox" /> <span>Remember me</span></label>
-            <button type="button" className="text-button" onClick={() => setMessage("For a password reset, please contact RMU Human Resources.")}>
+            <a className="text-button" href="https://gogepayservices.com/reset-account">
               Forgot password?
-            </button>
+            </a>
           </div>
           <button type="submit" className="login-submit">Sign in</button>
           {message && <p className="login-message" role="status">{message}</p>}

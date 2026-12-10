@@ -25,12 +25,9 @@ a:hover { text-decoration: underline; }
 .app-shell { min-height: 100vh; }
 .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; display: flex; width: 252px; flex-direction: column; padding: 27px 18px 17px; background: var(--navy); color: #d7e6ec; }
 .sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 0 8px; }
-.brand { display: flex; align-items: center; gap: 10px; color: inherit; }
-.brand-mark { width: 40px; height: 40px; flex: 0 0 auto; color: #add0c5; }
-.brand-mark svg { display: block; width: 100%; height: 100%; }
-.brand-copy { display: flex; flex-direction: column; gap: 2px; }
-.brand-name { color: white; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: .14em; }
-.brand-subtitle { color: #a7c0ca; font-size: 7px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+.brand { display: flex; align-items: center; color: inherit; }
+.brand-logo { display: block; width: 100%; height: auto; }
+.sidebar-top .brand { width: 100%; border-radius: 6px; padding: 4px; background: #fff; }
 .portal-label { margin: 43px 10px 12px; color: #9cb1bd; font-size: 10px; font-weight: 700; letter-spacing: .13em; }
 .main-nav { display: grid; gap: 5px; }
 .nav-link { display: flex; width: 100%; align-items: center; gap: 13px; border: 0; border-radius: 8px; padding: 12px 11px; background: transparent; color: #b9cdd5; text-align: left; font-size: 13px; transition: background .15s, color .15s; }
@@ -145,10 +142,7 @@ h1 { margin-bottom: 6px; color: var(--navy); font-family: Manrope, sans-serif; f
 .button-primary:hover { background: #456a64; }
 .print-slip { border: 1px solid #e7ecee; border-radius: 8px; padding: 28px 32px 22px; background: white; }
 .slip-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #e9eef0; padding-bottom: 20px; }
-.slip-header .brand { color: var(--navy); }
-.slip-header .brand-name { color: var(--navy); }
-.slip-header .brand-subtitle { color: #77909b; }
-.slip-header .brand-mark { color: #557f78; }
+.slip-header .brand { width: 180px; flex: 0 1 180px; }
 .slip-heading { text-align: right; }
 .slip-heading .eyebrow { margin-bottom: 3px; }
 .slip-heading h2 { margin: 0 0 4px; color: #153d54; font-family: Manrope, sans-serif; font-size: 19px; }
@@ -172,13 +166,10 @@ h1 { margin-bottom: 6px; color: var(--navy); font-family: Manrope, sans-serif; f
 .print-demo-banner { margin-top: 15px; border: 1px solid #f1e4c5; border-radius: 4px; padding: 7px 10px; background: #fffaf0; color: #806633; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-align: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
 
-.login-page { display: grid; min-height: 100vh; align-content: center; justify-items: center; gap: 22px; padding: 36px 20px 20px; background-color: #e5e7eb; background-image: linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),url("https://auth.gogepayadmin.com/resources/0jp0h/login/ghpayslip/dist/assets/bg_image-CEc_g27q.png"); background-position: center,0 0; background-size: auto,130px; background-repeat: no-repeat,repeat; }
+.login-page { display: grid; min-height: 100vh; align-content: center; justify-items: center; gap: 22px; padding: 36px 20px 20px; background-color: #e5e7eb; background-image: linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),url("./assets/gog-login-bg.png"); background-position: center,0 0; background-size: auto,130px; background-repeat: no-repeat,repeat; }
 .login-panel { width: min(430px, 100%); border: 1px solid #e3eae8; border-radius: 13px; padding: 36px 38px 26px; background: #fff; box-shadow: 0 16px 48px rgba(28, 54, 68, .07); }
-.login-brand { display: flex; justify-content: center; margin-bottom: 30px; }
-.login-brand .brand { color: var(--navy); }
-.login-brand .brand-mark { color: #628f80; }
-.login-brand .brand-name { color: var(--navy); }
-.login-brand .brand-subtitle { color: #71858d; }
+.login-brand { display: flex; justify-content: center; margin-bottom: 24px; }
+.login-brand .brand { width: min(100%, 320px); }
 .login-intro { margin-bottom: 25px; text-align: center; }
 .login-intro .eyebrow { margin-bottom: 8px; }
 .login-intro h1 { margin-bottom: 7px; font-size: 25px; }
@@ -260,9 +251,7 @@ h1 { margin-bottom: 6px; color: var(--navy); font-family: Manrope, sans-serif; f
   .dialog-actions { gap: 5px; }
   .button { padding: 0 8px; font-size: 9px; }
   .print-slip { padding: 19px 16px; }
-  .slip-header .brand-subtitle { font-size: 6px; }
-  .slip-header .brand-mark { width: 34px; height: 34px; }
-  .slip-header .brand { gap: 6px; }
+  .slip-header .brand { width: 145px; flex-basis: 145px; }
   .slip-tables { gap: 12px; }
   .slip-net strong { font-size: 16px; }
 }
