@@ -270,8 +270,42 @@ function LoginScreen({ onPreview, onForgotPassword }) {
 
 function ResetPasswordScreen({ onBackToSignIn }) {
   const [employeeNumber, setEmployeeNumber] = useState("");
+  const [step, setStep] = useState(0);
   const [message, setMessage] = useState("");
   const steps = ["Account", "Security", "Verify", "OTP", "Password"];
+  const headings = [
+    "Enter employee number",
+    "Account security",
+    "Choose verification",
+    "Enter verification code",
+    "Set a new password",
+  ];
+  const descriptions = [
+    "Please enter your employee number to begin.",
+    "Your registered security question would appear here in the connected service.",
+    "Choose where to receive your verification code.",
+    "Enter the six-digit code sent to your registered contact.",
+    "Choose a new password for your account.",
+  ];
+
+  const handleContinue = (event) => {
+    event.preventDefault();
+    setMessage("");
+
+    if (step < steps.length - 1) {
+      setStep((currentStep) => currentStep + 1);
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    if (formData.get("newPassword") !== formData.get("confirmPassword")) {
+      setMessage("The passwords do not match.");
+      return;
+    }
+
+    event.currentTarget.reset();
+    setMessage("This prototype does not send or verify information, and no password has been changed.");
+  };
 
   return (
     <main className="login-page">
@@ -280,48 +314,107 @@ function ResetPasswordScreen({ onBackToSignIn }) {
           <Brand />
           <p className="eyebrow">EMPLOYEE SELF-SERVICE</p>
           <h1 id="reset-title">Reset your password</h1>
-          <p>Follow the secure steps to recover your account.</p>
+          <p>Follow the steps to recover your account.</p>
         </header>
+        <p className="reset-demo-notice">Preview only. Don’t enter real account details—this flow is not connected.</p>
         <div className="reset-step-header">
-          <div className="reset-step-number">1</div>
+          <div className="reset-step-number">{step + 1}</div>
           <div>
-            <p>STEP 1 OF 5</p>
-            <h2>Enter employee number</h2>
+            <p>STEP {step + 1} OF {steps.length}</p>
+            <h2>{headings[step]}</h2>
           </div>
           <div className="reset-progress" aria-label="Password reset progress">
-            {steps.map((step, index) => (
-              <div className={`reset-step ${index === 0 ? "reset-step-active" : ""}`} key={step}>
+            {steps.map((stepLabel, index) => (
+              <div
+                className={`reset-step ${index === step ? "reset-step-active" : ""} ${index < step ? "reset-step-complete" : ""}`}
+                aria-current={index === step ? "step" : undefined}
+                key={stepLabel}
+              >
                 <span className="reset-step-dot" />
-                <span>{step}</span>
+                <span>{stepLabel}</span>
               </div>
             ))}
           </div>
         </div>
         <div className="reset-body">
-          <div className="reset-person-icon"><Icon name="profile" size={25} /></div>
-          <h2>Enter employee number</h2>
-          <p>Please enter your employee number to begin.</p>
-          <form className="reset-form" onSubmit={(event) => {
-            event.preventDefault();
-            setMessage("Password reset is not connected in this prototype. Your employee number has not been sent.");
-          }}>
-            <label className="reset-field">
-              <span>Employee number</span>
-              <input
-                type="text"
-                name="employeeNumber"
-                autoComplete="off"
-                placeholder="Enter your employee number"
-                value={employeeNumber}
-                onChange={(event) => setEmployeeNumber(event.target.value)}
-                required
-              />
-            </label>
-            <button className="reset-continue" type="submit" disabled={!employeeNumber.trim()}>
-              Continue <Icon name="chevron" size={17} />
+          <div className="reset-person-icon"><Icon name={step === 4 ? "payslip" : "profile"} size={25} /></div>
+          <h2>{headings[step]}</h2>
+          <p>{descriptions[step]}</p>
+          <form className="reset-form" onSubmit={handleContinue}>
+            {step === 0 && (
+              <label className="reset-field">
+                <span>Employee number</span>
+                <input
+                  type="text"
+                  name="employeeNumber"
+                  autoComplete="off"
+                  placeholder="Enter your employee number"
+                  value={employeeNumber}
+                  onChange={(event) => setEmployeeNumber(event.target.value)}
+                  required
+                />
+              </label>
+            )}
+            {step === 1 && (
+              <>
+                <div className="reset-security-question">
+                  Your registered security question will be provided by the connected service.
+                </div>
+                <label className="reset-field">
+                  <span>Answer</span>
+                  <input type="text" name="securityAnswer" placeholder="Enter your answer" required />
+                </label>
+              </>
+            )}
+            {step === 2 && (
+              <fieldset className="reset-methods">
+                <legend>Send code to a registered contact</legend>
+                <label><input type="radio" name="verificationMethod" value="phone" defaultChecked /> <span>Mobile phone</span></label>
+                <label><input type="radio" name="verificationMethod" value="email" /> <span>Email address</span></label>
+              </fieldset>
+            )}
+            {step === 3 && (
+              <label className="reset-field">
+                <span>Six-digit code <small>(demo only)</small></span>
+                <input
+                  type="text"
+                  name="verificationCode"
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  placeholder="Enter verification code"
+                  required
+                />
+              </label>
+            )}
+            {step === 4 && (
+              <>
+                <label className="reset-field">
+                  <span>New password <small>(demo only)</small></span>
+                  <input type="password" name="newPassword" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required />
+                </label>
+                <label className="reset-field">
+                  <span>Confirm new password</span>
+                  <input type="password" name="confirmPassword" autoComplete="new-password" minLength={8} placeholder="Re-enter new password" required />
+                </label>
+              </>
+            )}
+            <button className="reset-continue" type="submit" disabled={step === 0 && !employeeNumber.trim()}>
+              {step === steps.length - 1 ? "Reset password" : "Continue"} <Icon name="chevron" size={17} />
             </button>
             {message && <p className="login-message" role="status">{message}</p>}
-            <button className="reset-back" type="button" onClick={onBackToSignIn}>Back to sign in</button>
+            <button
+              className="reset-back"
+              type="button"
+              onClick={() => {
+                setMessage("");
+                if (step === 0) onBackToSignIn();
+                else setStep((currentStep) => currentStep - 1);
+              }}
+            >
+              {step === 0 ? "Back to sign in" : "Previous step"}
+            </button>
           </form>
         </div>
       </section>
